@@ -22,7 +22,7 @@
       "degree": "B.Tech. Computer Science and Business Systems",
       "school": "Rajalakshmi Institute of Technology, Chennai",
       "period": "2023 – 2027",
-      "detail": "CGPA: 8.22 / 10"
+      "detail": "CGPA: 8.12 / 10"
     },
     {
       "degree": "Class XII, State Board",
@@ -54,15 +54,15 @@
     {
       "title": "COVID-19 Global Data Analysis",
       "year": "2024",
-      "description": "Analysed 1M+ global records to compute 10+ KPIs — mortality rate, survival rate, vaccination coverage — and visualized pandemic trends through interactive dashboards.",
+      "description": "Developed interactive dashboards to visualize cases, deaths, recoveries, and vaccination progress, enabling effective monitoring of pandemic patterns by analyzed global COVID 19 data",
       "stack": ["Python", "Pandas", "Matplotlib", "SQL", "Power BI", "Tableau"],
-      "github": "https://github.com/code-with-pavi/covid19_Analysis_proj",
+      "github": "https://github.com/code-with-pavi/Covid_19_Analysis_proj",
       "demo": ""
     },
     {
       "title": "Waste Management Analytics Dashboard",
       "year": "2024",
-      "description": "Processed 10,000+ waste records across 20+ cities; built an interactive dashboard with 8+ visualizations and 15+ DAX measures to track recycling efficiency and plastic waste KPIs.",
+      "description": "Processed and analyzed waste management data, created DAX measures, and built interactive Power BI dashboards to visualize waste trends, recycling efficiency, and key sustainability metrics.",
       "stack": ["Power BI", "Power Query", "DAX", "Excel"],
       "linkedin": "https://www.linkedin.com/posts/pavithra-sp-_dataanalytics-powerbi-sql-activity-7351226180722675712-eVEV?utm_source=share&utm_medium=member_desktop&rcm=ACoAAEeeql4B8LSXNBBlQP_CBGp9OvFSAE1NJMg",
       "demo": ""
@@ -102,7 +102,11 @@
         "Assisted in creating visually appealing presentations, infographics, and marketing collateral to support business initiatives and enhance communication with clients."
         
       ]
-    }
+    },
+    { "role": "Data Analyst Intern", "company": "Voltex Solutions", "period": "3 Months", "points": [
+      "Cleaned, transformed, and analyzed datasets using Python (Pandas) and SQL to ensure accurate, reliable insights.",
+      "Developed interactive Power BI dashboards and automated reporting workflows, reducing manual reporting effort by ~40%."
+    ]}
   ],
   "certifications": [
     { "name": "Data Analytics", "issuer": "IBM", "year": "2024" },
