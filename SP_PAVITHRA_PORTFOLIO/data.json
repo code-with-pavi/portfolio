@@ -1,0 +1,113 @@
+{
+  "profile": {
+    "name": "Pavithra SP",
+    "role": "CS & Business Systems Student · Data & ML Developer",
+    "tagline": "I turn raw rows into decisions — dashboards and models tools built on SQL and a stubborn love of clean data.",
+    "location": "Chennai, India",
+    "email": "sppavithra005@gmail.com",
+    "phone": "+91 8525051142",
+    "linkedin": "https://www.linkedin.com/in/pavithra-sp-/",
+    "github": "https://github.com/code-with-pavi/",
+    "resumeFile": "sp_pavithra_resume.pdf",
+    "kpis": [
+      { "label": "records analysed", "value": 1000, "suffix": "+", "format": "compact" },
+      { "label": "DAX measures built", "value": 15, "suffix": "+" },
+      { "label": "cities covered", "value": 20, "suffix": "+" },
+      { "label": "manual effort cut", "value": 40, "suffix": "%" }
+    ]
+  },
+  "about": "B.Tech. Computer Science and Business Systems student at Rajalakshmi Institute of Technology, Chennai, with a solid foundation in Java, SQL and data-driven application development. Motivated and detail-oriented graduate seeking an opportunity to apply my analytical and problem-solving skills, gain practical experience and contribute to organizational success while continuously learning and growing professionally",
+  "education": [
+    {
+      "degree": "B.Tech. Computer Science and Business Systems",
+      "school": "Rajalakshmi Institute of Technology, Chennai",
+      "period": "2023 – 2027",
+      "detail": "CGPA: 8.22 / 10"
+    },
+    {
+      "degree": "Class XII, State Board",
+      "school": "Government Higher Secondary School, Ariyakudi",
+      "period": "2023",
+      "detail": "85.33%"
+    }
+  ],
+  "skills": {
+    "Programming & Data Analysis": [
+      { "name": "Python (Pandas, NumPy)", "level": 88 },
+      { "name": "SQL", "level": 80 },
+      { "name": "Java", "level": 85 },
+      { "name": "Matplotlib / Seaborn", "level": 75 }
+    ],
+    "BI & Visualization": [
+      { "name": "Power BI", "level": 90 },
+      { "name": "Tableau", "level": 79 },
+      { "name": "Excel (Pivot, Power Query)", "level": 85 }
+    ],
+    "Database & Analysis": [
+      { "name": "MySQL", "level": 82 },
+      { "name": "Hypothesis Testing", "level": 70 },
+      { "name": "Regression Modelling", "level": 68 },
+      { "name": "Correlation Analysis", "level": 66 }
+    ]
+  },
+  "projects": [
+    {
+      "title": "COVID-19 Global Data Analysis",
+      "year": "2024",
+      "description": "Analysed 1M+ global records to compute 10+ KPIs — mortality rate, survival rate, vaccination coverage — and visualized pandemic trends through interactive dashboards.",
+      "stack": ["Python", "Pandas", "Matplotlib", "SQL", "Power BI", "Tableau"],
+      "github": "https://github.com/code-with-pavi/covid19_Analysis_proj",
+      "demo": ""
+    },
+    {
+      "title": "Waste Management Analytics Dashboard",
+      "year": "2024",
+      "description": "Processed 10,000+ waste records across 20+ cities; built an interactive dashboard with 8+ visualizations and 15+ DAX measures to track recycling efficiency and plastic waste KPIs.",
+      "stack": ["Power BI", "Power Query", "DAX", "Excel"],
+      "linkedin": "https://www.linkedin.com/posts/pavithra-sp-_dataanalytics-powerbi-sql-activity-7351226180722675712-eVEV?utm_source=share&utm_medium=member_desktop&rcm=ACoAAEeeql4B8LSXNBBlQP_CBGp9OvFSAE1NJMg",
+      "demo": ""
+    },
+    {
+      "title": "Alumni Connect Platform",
+      "year": "2025",
+      "description": "Full-stack web application connecting students with alumni for mentorship and career guidance — user registration, profile management, and a structured database for fast retrieval.",
+      "stack": ["HTML", "CSS", "JavaScript", "MySQL", "Flask"],
+      "github": "https://github.com/code-with-pavi/Alumni-Connect",
+      "demo": ""
+    },
+    {
+      "title": "AI Fitness Training Assistant",
+      "year": "2025",
+      "description": "Responsive web-based fitness assistant generating personalized workout recommendations using ML models trained on user preferences and goals.",
+      "stack": ["Python", "Scikit-learn", "HTML/CSS", "JavaScript"],
+      "github": "https://github.com/code-with-pavi/AI_Fitness_App",
+      "demo": ""
+    },
+    {
+      "title": "AI Interior Design Recommendation System",
+      "year": "2025",
+      "description": "Web app that analyses uploaded room images with AI and image processing to recommend furniture arrangements, colour palettes, and décor styles in real time.",
+      "stack": ["Python", "OpenCV", "PIL", "HTML/CSS"],
+      "github": "https://github.com/code-with-pavi/Interior-Design-Recommender",
+      "demo": ""
+    }
+  ],
+  "experience": [
+    {
+      "role": "Graphic Design Intern",
+      "company": "Veekey Consultants",
+      "period": "30 Days",
+      "points": [
+        "Designed and edited promotional materials, social media creatives, and branding assets using graphic design tools. Collaborated with the team to develop creative concepts, maintain brand consistency, and deliver high-quality designs within project deadlines.",
+        "Assisted in creating visually appealing presentations, infographics, and marketing collateral to support business initiatives and enhance communication with clients."
+        
+      ]
+    }
+  ],
+  "certifications": [
+    { "name": "Data Analytics", "issuer": "IBM", "year": "2024" },
+    { "name": "Power BI for Business Professionals", "issuer": "Microsoft", "year": "2024" },
+    { "name": "AI for Data Analysis", "issuer": "Google", "year": "2024" },
+    { "name": "Data Analytics job simulation", "issuer": "Deloitte", "year": "2026" }
+  ]
+}

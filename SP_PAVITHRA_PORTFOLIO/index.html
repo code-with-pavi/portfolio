@@ -1,0 +1,626 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>SP Pavithra — Data & ML Developer Portfolio</title>
+<meta name="description" content="SP Pavithra — Computer Science & Business Systems student building data dashboards, ML tools, and SQL, and Power BI.">
+<meta name="theme-color" content="#0B0F19">
+
+<!-- Open Graph / SEO -->
+<meta property="og:title" content="SP Pavithra — Data & ML Developer Portfolio">
+<meta property="og:description" content="Dashboards, ML tools and full-stack apps built on Python, SQL and Power BI.">
+<meta property="og:type" content="website">
+
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;600;700&family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+
+<style>
+/* ============ TOKENS ============ */
+:root{
+  --bg:#F7F8FC;
+  --bg-soft:#EEF0F8;
+  --surface: rgba(255,255,255,0.55);
+  --surface-strong: rgba(255,255,255,0.78);
+  --border: rgba(20,20,40,0.08);
+  --text:#11121A;
+  --text-dim:#54566B;
+  --violet:#6D4AFF;
+  --teal:#1FB8A6;
+  --amber:#FF9F1C;
+  --rose:#FF5D8F;
+  --grad: linear-gradient(135deg,#6D4AFF 0%,#1FB8A6 100%);
+  --shadow: 0 8px 32px rgba(31,29,70,0.10);
+  --radius: 18px;
+  --maxw: 1180px;
+}
+html[data-theme="dark"]{
+  --bg:#0B0F19;
+  --bg-soft:#10162A;
+  --surface: rgba(255,255,255,0.05);
+  --surface-strong: rgba(255,255,255,0.08);
+  --border: rgba(255,255,255,0.10);
+  --text:#F2F3F8;
+  --text-dim:#9A9DBC;
+  --shadow: 0 8px 40px rgba(0,0,0,0.45);
+}
+*{box-sizing:border-box;}
+html{scroll-behavior:smooth;}
+body{
+  margin:0;
+  background:var(--bg);
+  color:var(--text);
+  font-family:'Inter',system-ui,sans-serif;
+  transition:background .4s ease,color .4s ease;
+  overflow-x:hidden;
+}
+body::before{
+  content:"";
+  position:fixed; inset:0; z-index:-2;
+  background:
+    radial-gradient(600px 400px at 85% -5%, rgba(109,74,255,0.18), transparent 60%),
+    radial-gradient(500px 400px at 0% 30%, rgba(31,184,166,0.14), transparent 60%);
+  pointer-events:none;
+}
+h1,h2,h3,.display{font-family:'Space Grotesk',sans-serif; letter-spacing:-0.02em; margin:0;}
+.mono{font-family:'JetBrains Mono',monospace;}
+a{color:inherit; text-decoration:none;}
+@media (prefers-reduced-motion: reduce){
+  *{animation-duration:0.001ms !important; transition-duration:0.001ms !important;}
+}
+
+/* ============ LAYOUT HELPERS ============ */
+.wrap{max-width:var(--maxw); margin:0 auto; padding:0 28px;}
+section{padding:120px 0; position:relative;}
+.eyebrow{
+  display:inline-flex; align-items:center; gap:8px;
+  font-family:'JetBrains Mono',monospace; font-size:12.5px; letter-spacing:.12em;
+  color:var(--violet); text-transform:uppercase; margin-bottom:14px;
+}
+.eyebrow::before{content:"["; } .eyebrow::after{content:"]";}
+h2.title{font-size:clamp(28px,4vw,42px); font-weight:700; margin-bottom:18px;}
+.lede{color:var(--text-dim); max-width:620px; font-size:16.5px; line-height:1.7;}
+
+/* glass card */
+.glass{
+  background:var(--surface);
+  border:1px solid var(--border);
+  backdrop-filter:blur(18px) saturate(140%);
+  -webkit-backdrop-filter:blur(18px) saturate(140%);
+  border-radius:var(--radius);
+  box-shadow:var(--shadow);
+}
+
+/* ============ NAV ============ */
+.navbar{
+  position:fixed; top:18px; left:50%; transform:translateX(-50%);
+  z-index:1000; width:min(94%, 920px);
+  display:flex; align-items:center; justify-content:space-between;
+  padding:10px 14px 10px 22px;
+  background:var(--surface-strong);
+  border:1px solid var(--border);
+  backdrop-filter:blur(20px) saturate(160%);
+  -webkit-backdrop-filter:blur(20px) saturate(160%);
+  border-radius:999px;
+  box-shadow:var(--shadow);
+}
+.brand{font-family:'Space Grotesk'; font-weight:700; font-size:16px;}
+.brand span{color:var(--violet);}
+.navlinks{display:flex; gap:22px; font-size:14px; font-weight:500; color:var(--text-dim);}
+.navlinks a{position:relative; padding:4px 0; transition:color .2s;}
+.navlinks a:hover{color:var(--text);}
+.navlinks a::after{content:"";position:absolute;left:0;bottom:-2px;width:0;height:2px;background:var(--grad);transition:width .25s;}
+.navlinks a:hover::after{width:100%;}
+.navactions{display:flex; align-items:center; gap:10px;}
+.theme-toggle{
+  width:38px; height:38px; border-radius:50%; border:1px solid var(--border);
+  background:var(--bg-soft); display:flex; align-items:center; justify-content:center;
+  cursor:pointer; font-size:16px; transition:transform .3s;
+}
+.theme-toggle:hover{transform:rotate(20deg);}
+.navburger{display:none; cursor:pointer; flex-direction:column; gap:4px;}
+.navburger span{width:20px; height:2px; background:var(--text);}
+@media (max-width:760px){
+  .navlinks{display:none;}
+  .navburger{display:flex;}
+}
+.mobile-menu{
+  position:fixed; top:80px; left:50%; transform:translateX(-50%) translateY(-10px);
+  width:min(92%,420px); z-index:999; opacity:0; pointer-events:none;
+  transition:opacity .25s, transform .25s;
+  padding:18px; display:flex; flex-direction:column; gap:14px; font-weight:500;
+}
+.mobile-menu.open{opacity:1; pointer-events:auto; transform:translateX(-50%) translateY(0);}
+
+/* ============ HERO ============ */
+.hero{padding:170px 0 100px; display:grid; grid-template-columns:1.1fr 1fr; gap:50px; align-items:center;}
+@media (max-width:900px){.hero{grid-template-columns:1fr; padding-top:140px;}}
+.hero-tag{font-family:'JetBrains Mono'; font-size:13px; color:var(--teal); margin-bottom:18px; display:flex; align-items:center; gap:8px;}
+.hero-tag .dot{width:8px; height:8px; border-radius:50%; background:var(--teal); box-shadow:0 0 0 0 rgba(31,184,166,.6); animation:pulse 2s infinite;}
+@keyframes pulse{0%{box-shadow:0 0 0 0 rgba(31,184,166,.55);}70%{box-shadow:0 0 0 10px rgba(31,184,166,0);}100%{box-shadow:0 0 0 0 rgba(31,184,166,0);}}
+.hero h1{font-size:clamp(36px,5.2vw,60px); line-height:1.06; font-weight:700;}
+.hero h1 .grad{background:var(--grad); -webkit-background-clip:text; background-clip:text; color:transparent;}
+.hero p.lede{margin:22px 0 30px; font-size:18px;}
+.hero-cta{display:flex; gap:14px; flex-wrap:wrap;}
+.btn{
+  display:inline-flex; align-items:center; gap:8px; padding:13px 24px; border-radius:12px;
+  font-weight:600; font-size:14.5px; cursor:pointer; border:1px solid transparent; transition:transform .2s, box-shadow .2s;
+}
+.btn-primary{background:var(--grad); color:#fff; box-shadow:0 10px 30px rgba(109,74,255,0.35);}
+.btn-primary:hover{transform:translateY(-2px);}
+.btn-ghost{background:var(--surface); border:1px solid var(--border); color:var(--text);}
+.btn-ghost:hover{transform:translateY(-2px); border-color:var(--violet);}
+
+/* hero dashboard signature */
+.dash{padding:22px; position:relative;}
+.dash-head{display:flex; justify-content:space-between; align-items:center; margin-bottom:18px;}
+.dash-head .mono{font-size:11.5px; color:var(--text-dim);}
+.dash-dots{display:flex; gap:6px;}
+.dash-dots span{width:9px; height:9px; border-radius:50%;}
+.dash-dots span:nth-child(1){background:var(--rose);} .dash-dots span:nth-child(2){background:var(--amber);} .dash-dots span:nth-child(3){background:var(--teal);}
+.kpi-grid{display:grid; grid-template-columns:1fr 1fr; gap:12px;}
+.kpi{padding:16px; border-radius:14px; background:var(--bg-soft); border:1px solid var(--border);}
+.kpi .num{font-family:'Space Grotesk'; font-weight:700; font-size:26px;}
+.kpi .lbl{font-size:12px; color:var(--text-dim); margin-top:4px;}
+.chartbar{display:flex; align-items:flex-end; gap:6px; height:70px; margin-top:18px;}
+.chartbar i{flex:1; border-radius:6px 6px 0 0; background:var(--grad); opacity:.85; animation:rise 1.4s ease forwards; transform-origin:bottom; transform:scaleY(0);}
+@keyframes rise{to{transform:scaleY(1);}}
+
+/* ============ ABOUT ============ */
+.about-grid{display:grid; grid-template-columns:1fr 1fr; gap:60px; align-items:start;}
+@media (max-width:850px){.about-grid{grid-template-columns:1fr;}}
+.about-card{padding:28px; margin-top:10px;}
+.edu-item{padding:18px 0; border-bottom:1px solid var(--border); display:flex; justify-content:space-between; gap:14px; flex-wrap:wrap;}
+.edu-item:last-child{border-bottom:none;}
+.edu-item .deg{font-weight:600; font-size:15px;}
+.edu-item .school{color:var(--text-dim); font-size:13.5px; margin-top:3px;}
+.edu-item .period{font-family:'JetBrains Mono'; font-size:12px; color:var(--violet); white-space:nowrap;}
+
+/* ============ SKILLS ============ */
+.skills-grid{display:grid; grid-template-columns:repeat(3,1fr); gap:22px;}
+@media (max-width:900px){.skills-grid{grid-template-columns:1fr;}}
+.skillcat{padding:24px;}
+.skillcat h3{font-size:15px; margin-bottom:18px; color:var(--violet); font-family:'JetBrains Mono'; letter-spacing:.02em; font-weight:500;}
+.skill-row{margin-bottom:16px;}
+.skill-row:last-child{margin-bottom:0;}
+.skill-row .top{display:flex; justify-content:space-between; font-size:13.5px; margin-bottom:6px;}
+.skill-row .top .pct{color:var(--text-dim); font-family:'JetBrains Mono'; font-size:12px;}
+.bar-track{height:7px; border-radius:6px; background:var(--bg-soft); overflow:hidden; border:1px solid var(--border);}
+.bar-fill{height:100%; width:0%; border-radius:6px; background:var(--grad); transition:width 1.2s cubic-bezier(.2,.8,.2,1);}
+
+/* ============ PROJECTS ============ */
+.proj-grid{display:grid; grid-template-columns:repeat(2,1fr); gap:22px;}
+@media (max-width:850px){.proj-grid{grid-template-columns:1fr;}}
+.proj-card{padding:26px; display:flex; flex-direction:column; gap:14px; transition:transform .3s, border-color .3s;}
+.proj-card:hover{transform:translateY(-6px); border-color:var(--violet);}
+.proj-top{display:flex; justify-content:space-between; align-items:flex-start;}
+.proj-top h3{font-size:18px;}
+.proj-year{font-family:'JetBrains Mono'; font-size:11.5px; color:var(--text-dim); border:1px solid var(--border); padding:3px 8px; border-radius:20px;}
+.proj-desc{color:var(--text-dim); font-size:14px; line-height:1.65; flex:1;}
+.stackrow{display:flex; gap:8px; flex-wrap:wrap;}
+.tag{font-family:'JetBrains Mono'; font-size:11px; padding:4px 9px; border-radius:8px; background:var(--bg-soft); color:var(--text-dim); border:1px solid var(--border);}
+.proj-links{display:flex; gap:12px; margin-top:6px;}
+.proj-links a{font-size:13px; font-weight:600; display:flex; align-items:center; gap:6px; color:var(--violet);}
+.proj-links a:hover{text-decoration:underline;}
+
+/* ============ EXPERIENCE / CERTS ============ */
+.cert-grid{display:grid; grid-template-columns:repeat(4,1fr); gap:16px;}
+@media (max-width:850px){.cert-grid{grid-template-columns:repeat(2,1fr);}}
+@media (max-width:520px){.cert-grid{grid-template-columns:1fr;}}
+.cert-card{padding:20px; text-align:left;}
+.cert-card .badge{width:40px; height:40px; border-radius:10px; background:var(--grad); display:flex; align-items:center; justify-content:center; color:#fff; font-weight:700; margin-bottom:12px; font-family:'Space Grotesk';}
+.cert-card .name{font-weight:600; font-size:14px;}
+.cert-card .issuer{font-size:12.5px; color:var(--text-dim); margin-top:4px;}
+
+.exp-card{padding:26px; margin-top:6px;}
+.exp-head{display:flex; justify-content:space-between; flex-wrap:wrap; gap:8px; margin-bottom:10px;}
+.exp-head .role{font-weight:600; font-size:16px;}
+.exp-head .period{font-family:'JetBrains Mono'; font-size:12px; color:var(--text-dim);}
+.exp-card ul{margin:0; padding-left:18px; color:var(--text-dim); font-size:14px; line-height:1.7;}
+
+/* ============ CONTACT ============ */
+.contact-grid{display:grid; grid-template-columns:0.9fr 1.1fr; gap:50px;}
+@media (max-width:850px){.contact-grid{grid-template-columns:1fr;}}
+.contact-info a{display:flex; align-items:center; gap:10px; margin-bottom:14px; font-size:15px; color:var(--text); transition:color .2s;}
+.contact-info a:hover{color:var(--violet);}
+form.glass{padding:28px; display:flex; flex-direction:column; gap:16px;}
+.field label{display:block; font-size:12.5px; color:var(--text-dim); margin-bottom:6px; font-family:'JetBrains Mono';}
+.field input, .field textarea{
+  width:100%; padding:12px 14px; border-radius:10px; border:1px solid var(--border);
+  background:var(--bg-soft); color:var(--text); font-family:'Inter'; font-size:14px; resize:vertical;
+}
+.field input:focus, .field textarea:focus{outline:2px solid var(--violet); outline-offset:1px;}
+.form-status{font-size:13px; color:var(--teal); min-height:18px;}
+
+footer{padding:40px 0; text-align:center; color:var(--text-dim); font-size:13px; border-top:1px solid var(--border);}
+
+.reveal{opacity:0; transform:translateY(24px); transition:opacity .7s ease, transform .7s ease;}
+.reveal.in{opacity:1; transform:translateY(0);}
+</style>
+</head>
+<body>
+
+<!-- ============ DATA SOURCE ============
+This is the single source of truth for all content on the page.
+To update the portfolio, edit ONLY this JSON block (or swap it for a fetch()
+to an external data.json — see the loadData() function and README for both options).
+-->
+<script type="application/json" id="resume-data">
+{
+  "profile": {
+    "name": "Pavithra SP",
+    "role": "CS & Business Systems Student · Data & ML Developer",
+    "tagline": "I turn raw rows into decisions — dashboards and models tools built on SQL and a stubborn love of clean data.",
+    "location": "Chennai, India",
+    "email": "sppavithra005@gmail.com",
+    "phone": "+91 8525051142",
+    "linkedin": "https://linkedin.com/in/pavithra-sp-/",
+    "github": "https://github.com/code-with-pavi/",
+    "resumeFile": "Pavithra_Resume.pdf",
+    "kpis": [
+      { "label": "records analysed", "value": 1000, "suffix": "+", "format": "compact" },
+      { "label": "DAX measures built", "value": 15, "suffix": "+" },
+      { "label": "cities covered", "value": 20, "suffix": "+" },
+      { "label": "manual effort cut", "value": 40, "suffix": "%" }
+    ]
+  },
+  "about": "B.Tech. Computer Science and Business Systems student at Rajalakshmi Institute of Technology, Chennai, with a solid foundation in Java, SQL and data-driven application development. Motivated and detail-oriented graduate seeking an opportunity to apply my analytical and problem-solving skills, gain practical experience and contribute to organizational success while continuously learning and growing professionally",
+  "education": [
+    { "degree": "B.Tech. Computer Science and Business Systems", "school": "Rajalakshmi Institute of Technology, Chennai", "period": "2023 – 2027", "detail": "CGPA: 8.12 / 10" },
+    { "degree": "Class XII, State Board", "school": "Government Higher Secondary School, Ariyakudi", "period": "2023", "detail": "85.33%" }
+  ],
+  "skills": {
+    "Programming & Data Analysis": [
+      { "name": "Python (Pandas, NumPy)", "level": 88 },
+      { "name": "SQL", "level": 80 },
+      { "name": "Java", "level": 85 },
+      { "name": "Matplotlib / Seaborn", "level": 75 }
+    ],
+    "BI & Visualization": [
+      { "name": "Power BI", "level": 90 },
+      { "name": "Tableau", "level": 79 },
+      { "name": "Excel (Pivot, Power Query)", "level": 85 }
+    ],
+    "Database & Analysis": [
+      { "name": "MySQL", "level": 82 },
+      { "name": "Hypothesis Testing", "level": 70 },
+      { "name": "Regression Modelling", "level": 68 },
+      { "name": "Correlation Analysis", "level": 66 }
+    ]
+  },
+  "projects": [
+    { "title": "COVID-19 Global Data Analysis", "year": "2024", "description": "Analysed 1K+ global records to compute 10+ KPIs — mortality rate, survival rate, vaccination coverage — and visualized pandemic trends through interactive dashboards.", "stack": ["Python","Pandas","Matplotlib","SQL","Power BI","Tableau"], "github": "https://github.com/code-with-pavi/Covid_19_Analysis_proj", "demo": "" },
+    { "title": "Waste Management Analytics Dashboard", "year": "2024", "description": "Processed 10,000+ waste records across 20+ cities; built an interactive dashboard with 8+ visualizations and 15+ DAX measures to track recycling efficiency and plastic waste KPIs.", "stack": ["Power BI","Power Query","DAX","Excel"], "github": "https://www.linkedin.com/posts/pavithra-sp-_dataanalytics-powerbi-sql-activity-7351226180722675712-eVEV?utm_source=share&utm_medium=member_desktop&rcm=ACoAAEeeql4B8LSXNBBlQP_CBGp9OvFSAE1NJMg", "demo": "" },
+    { "title": "Alumni Connect Platform", "year": "2025", "description": "Full-stack web application connecting students with alumni for mentorship and career guidance — user registration, profile management, and a structured database for fast retrieval.", "stack": ["HTML","CSS","JavaScript","MySQL","Flask"], "github": "https://github.com/code-with-pavi/Alumni-Connect", "demo": "" },
+    { "title": "AI Fitness Training Assistant", "year": "2025", "description": "Responsive web-based fitness assistant generating personalized workout recommendations using ML models trained on user preferences and goals.", "stack": ["Python","Scikit-learn","HTML/CSS","JavaScript"], "github": "https://github.com/code-with-pavi/AI_Fitness_App", "demo": "" },
+    { "title": "AI Interior Design Recommendation System", "year": "2025", "description": "Web app that analyses uploaded room images with AI and image processing to recommend furniture arrangements, colour palettes, and décor styles in real time.", "stack": ["Python","OpenCV","PIL","HTML/CSS"],"github": "https://github.com/code-with-pavi/Interior-Design-Recommender", "demo": "" }
+  ],
+  "experience": [
+    { "role": "Graphic Design Intern", "company": "Veekey Consultants", "period": "30 days", "points": [
+      "Designed and edited promotional materials, social media creatives, and branding assets using graphic design tools. Collaborated with the team to develop creative concepts, maintain brand consistency, and deliver high-quality designs within project deadlines.",
+        "Assisted in creating visually appealing presentations, infographics, and marketing collateral to support business initiatives and enhance communication with clients."
+    ]},       
+    { "role": "Data Analyst Intern", "company": "Voltex Solutions", "period": "3 Months", "points": [
+      "Cleaned, transformed, and analyzed datasets using Python (Pandas) and SQL to ensure accurate, reliable insights.",
+      "Developed interactive Power BI dashboards and automated reporting workflows, reducing manual reporting effort by ~40%."
+    ]}
+  ],
+
+  "certifications": [
+    { "name": "Data Analytics", "issuer": "IBM", "year": "2024" },
+    { "name": "Power BI for Business Professionals", "issuer": "Microsoft", "year": "2024" },
+    { "name": "AI for Data Analysis", "issuer": "Google", "year": "2024" },
+    { "name": "Data Analysis Simulation Job", "issuer": "Deloitte", "year": "2026" }
+  ]
+}
+</script>
+
+<nav class="navbar">
+  <div class="brand">Pavithra<span>.</span>SP</div>
+  <div class="navlinks">
+    <a href="#about">About</a>
+    <a href="#skills">Skills</a>
+    <a href="#projects">Projects</a>
+    <a href="#certs">Certifications</a>
+    <a href="#contact">Contact</a>
+  </div>
+  <div class="navactions">
+    <button class="theme-toggle" id="themeToggle" aria-label="Toggle dark and light mode">🌙</button>
+    <div class="navburger" id="burger" aria-label="Open menu"><span></span><span></span><span></span></div>
+  </div>
+</nav>
+<div class="mobile-menu glass" id="mobileMenu">
+  <a href="#about">About</a>
+  <a href="#skills">Skills</a>
+  <a href="#projects">Projects</a>
+  <a href="#certs">Certifications</a>
+  <a href="#contact">Contact</a>
+</div>
+
+<header class="hero wrap">
+  <div>
+    <div class="hero-tag"><span class="dot"></span> AVAILABLE FOR INTERNSHIPS · 2026</div>
+    <h1 id="heroName">Hi, I'm <span class="grad">Pavithra SP</span></h1>
+    <p class="lede" id="heroTagline"></p>
+    <div class="hero-cta">
+      <a href="#projects" class="btn btn-primary">View Projects →</a>
+      <a href="C:\Users\meyap\Downloads\files\sp_pavithra_resume.pdf" id="resumeBtn" class="btn btn-ghost">Download Resume</a>
+    </div>
+  </div>
+  <div class="glass dash reveal">
+    <div class="dash-head">
+      <span class="mono">live_dashboard.pbix</span>
+      <div class="dash-dots"><span></span><span></span><span></span></div>
+    </div>
+    <div class="kpi-grid" id="kpiGrid"></div>
+    <div class="chartbar" id="chartBar"></div>
+  </div>
+</header>
+
+<section id="about">
+  <div class="wrap about-grid">
+    <div>
+      <div class="eyebrow">About</div>
+      <h2 class="title reveal">Data is just a story that hasn't been visualized yet.</h2>
+      <p class="lede" id="aboutText"></p>
+    </div>
+    <div class="glass about-card reveal" id="eduList">
+      <div class="eyebrow" style="margin-bottom:18px;">Education</div>
+    </div>
+  </div>
+</section>
+
+<section id="skills" style="background:var(--bg-soft);">
+  <div class="wrap">
+    <div class="eyebrow">Skills</div>
+    <h2 class="title reveal">Tools I reach for, in order of muscle memory.</h2>
+    <p class="lede" style="margin-bottom:46px;">Strength is shown relative to hands-on project use, not self-rating.</p>
+    <div class="skills-grid" id="skillsGrid"></div>
+  </div>
+</section>
+
+<section id="projects">
+  <div class="wrap">
+    <div class="eyebrow">Projects</div>
+    <h2 class="title reveal">Five problems, five pipelines.</h2>
+    <p class="lede" style="margin-bottom:46px;">Each one shipped end-to-end — data in, decision out.</p>
+    <div class="proj-grid" id="projGrid"></div>
+  </div>
+</section>
+
+<section id="experience" style="background:var(--bg-soft);">
+  <div class="wrap">
+    <div class="eyebrow">Experience</div>
+    <h2 class="title reveal">On the job.</h2>
+    <div id="expList"></div>
+  </div>
+</section>
+
+<section id="certs">
+  <div class="wrap">
+    <div class="eyebrow">Certifications</div>
+    <h2 class="title reveal">Credentials behind the code.</h2>
+    <div class="cert-grid" id="certGrid" style="margin-top:36px;"></div>
+  </div>
+</section>
+
+<section id="contact" style="background:var(--bg-soft);">
+  <div class="wrap contact-grid">
+    <div>
+      <div class="eyebrow">Contact</div>
+      <h2 class="title reveal">Let's build something with real data.</h2>
+      <p class="lede" style="margin-bottom:28px;">Open to internships and entry-level roles in data analytics, BI, and applied ML.</p>
+      <div class="contact-info" id="contactInfo"></div>
+    </div>
+    <form class="glass" id="contactForm">
+      <div class="field"><label for="cname">Name</label><input id="cname" name="name" type="text" required placeholder="Your name"></div>
+      <div class="field"><label for="cemail">Email</label><input id="cemail" name="email" type="email" required placeholder="you@example.com"></div>
+      <div class="field"><label for="cmsg">Message</label><textarea id="cmsg" name="message" rows="4" required placeholder="Tell me about the role or project..."></textarea></div>
+      <button type="submit" class="btn btn-primary" style="align-self:flex-start;">Send Message</button>
+      <div class="form-status" id="formStatus"></div>
+    </form>
+  </div>
+</section>
+
+<footer>
+  <div class="wrap" id="footerText"></div>
+</footer>
+
+<script>
+/* ============ LOAD DATA ============
+   Default: read the embedded JSON block above (works on file:// with zero setup).
+   To drive this from an external data.json instead (recommended once hosted),
+   replace the body of loadData() with:
+     const res = await fetch('data.json');
+     return await res.json();
+*/
+async function loadData(){
+  try{
+    const res = await fetch('data.json', { cache: 'no-store' });
+    if(!res.ok) throw new Error(`HTTP ${res.status}`);
+    return await res.json();
+  }catch(err){
+    const el = document.getElementById('resume-data');
+    return JSON.parse(el.textContent);
+  }
+}
+
+function compactNumber(n){
+  if(n >= 1000000) return (n/1000000).toFixed(n%1000000===0?0:1)+'M';
+  if(n >= 1000) return (n/1000).toFixed(n%1000===0?0:1)+'K';
+  return n;
+}
+
+function el(tag, cls, html){
+  const e = document.createElement(tag);
+  if(cls) e.className = cls;
+  if(html !== undefined) e.innerHTML = html;
+  return e;
+}
+
+function animateCount(node, target, suffix){
+  let start = 0;
+  const duration = 1200;
+  const t0 = performance.now();
+  function step(now){
+    const p = Math.min((now - t0)/duration, 1);
+    const val = Math.floor(p * target);
+    node.textContent = (target >= 1000 ? compactNumber(val) : val) + suffix;
+    if(p < 1) requestAnimationFrame(step);
+    else node.textContent = (target >= 1000 ? compactNumber(target) : target) + suffix;
+  }
+  requestAnimationFrame(step);
+}
+
+(async function init(){
+  const data = await loadData();
+  const p = data.profile;
+
+  document.title = `${p.name} — Data & ML Developer Portfolio`;
+  document.getElementById('heroName').innerHTML = `Hi, I'm <span class="grad">${p.name}</span>`;
+  document.getElementById('heroTagline').textContent = p.tagline;
+  document.getElementById('aboutText').textContent = data.about;
+  document.getElementById('resumeBtn').href = p.resumeFile || '#';
+
+  // KPI dashboard
+  const kpiGrid = document.getElementById('kpiGrid');
+  p.kpis.forEach(k=>{
+    const card = el('div','kpi', `<div class="num mono" data-target="${k.value}" data-suffix="${k.suffix||''}">0</div><div class="lbl">${k.label}</div>`);
+    kpiGrid.appendChild(card);
+  });
+  // animated chart bars (decorative, deterministic heights)
+  const heights = [40,65,30,80,55,95,70];
+  const chartBar = document.getElementById('chartBar');
+  heights.forEach((h,i)=>{
+    const bar = el('i');
+    bar.style.height = h+'%';
+    bar.style.animationDelay = (i*0.08)+'s';
+    chartBar.appendChild(bar);
+  });
+
+  // Education
+  const eduList = document.getElementById('eduList');
+  data.education.forEach(ed=>{
+    eduList.appendChild(el('div','edu-item', `
+      <div><div class="deg">${ed.degree}</div><div class="school">${ed.school} · ${ed.detail}</div></div>
+      <div class="period mono">${ed.period}</div>
+    `));
+  });
+
+  // Skills
+  const skillsGrid = document.getElementById('skillsGrid');
+  Object.entries(data.skills).forEach(([cat, items])=>{
+    const card = el('div','skillcat glass reveal');
+    card.appendChild(el('h3', null, cat));
+    items.forEach(s=>{
+      const row = el('div','skill-row');
+      row.innerHTML = `<div class="top"><span>${s.name}</span><span class="pct">${s.level}%</span></div>
+        <div class="bar-track"><div class="bar-fill" data-level="${s.level}"></div></div>`;
+      card.appendChild(row);
+    });
+    skillsGrid.appendChild(card);
+  });
+
+  // Projects
+  const projGrid = document.getElementById('projGrid');
+  data.projects.forEach(pr=>{
+    const card = el('div','proj-card glass reveal');
+    card.innerHTML = `
+      <div class="proj-top"><h3>${pr.title}</h3><span class="proj-year mono">${pr.year}</span></div>
+      <p class="proj-desc">${pr.description}</p>
+      <div class="stackrow">${pr.stack.map(s=>`<span class="tag">${s}</span>`).join('')}</div>
+      <div class="proj-links">
+        ${pr.github ? `<a href="${pr.github}" target="_blank" rel="noopener">GitHub →</a>` : ''}
+        ${pr.demo ? `<a href="${pr.demo}" target="_blank" rel="noopener">Live Demo →</a>` : ''}
+      </div>`;
+    projGrid.appendChild(card);
+  });
+
+  // Experience
+  const expList = document.getElementById('expList');
+  data.experience.forEach(ex=>{
+    const card = el('div','exp-card glass reveal');
+    card.innerHTML = `
+      <div class="exp-head"><span class="role">${ex.role} · ${ex.company}</span><span class="period mono">${ex.period}</span></div>
+      <ul>${ex.points.map(pt=>`<li>${pt}</li>`).join('')}</ul>`;
+    expList.appendChild(card);
+  });
+
+  // Certifications
+  const certGrid = document.getElementById('certGrid');
+  data.certifications.forEach(c=>{
+    const card = el('div','cert-card glass reveal');
+    card.innerHTML = `<div class="badge">${c.issuer[0] || '★'}</div><div class="name">${c.name}</div><div class="issuer">${c.issuer} · ${c.year}</div>`;
+    certGrid.appendChild(card);
+  });
+
+  // Contact info
+  const contactInfo = document.getElementById('contactInfo');
+  contactInfo.innerHTML = `
+    <a href="mailto:${p.email}">✉️ ${p.email}</a>
+    <a href="tel:${p.phone}">📞 ${p.phone}</a>
+    <a href="${p.linkedin}" target="_blank" rel="noopener">🔗 LinkedIn</a>
+    <a href="${p.github}" target="_blank" rel="noopener">💻 GitHub</a>
+    <a href="#">📍 ${p.location}</a>`;
+
+  document.getElementById('footerText').textContent = `Design and Developed by ${p.name}. || © ${new Date().getFullYear()} All Rights Reserved. `;
+
+  // Trigger counter + bar animations once hero is visible
+  requestAnimationFrame(()=>{
+    document.querySelectorAll('.kpi .num').forEach(n=>{
+      animateCount(n, parseInt(n.dataset.target,10), n.dataset.suffix);
+    });
+  });
+
+  // Reveal-on-scroll
+  const obs = new IntersectionObserver(entries=>{
+    entries.forEach(e=>{
+      if(e.isIntersecting){
+        e.target.classList.add('in');
+        // fill skill bars when visible
+        e.target.querySelectorAll('.bar-fill').forEach(b=>{ b.style.width = b.dataset.level + '%'; });
+        obs.unobserve(e.target);
+      }
+    });
+  }, {threshold:0.15});
+  document.querySelectorAll('.reveal').forEach(r=>obs.observe(r));
+})();
+
+/* ============ THEME TOGGLE ============ */
+const root = document.documentElement;
+const themeToggle = document.getElementById('themeToggle');
+function applyTheme(t){
+  root.setAttribute('data-theme', t);
+  themeToggle.textContent = t === 'dark' ? '☀️' : '🌙';
+  localStorage.setItem('theme', t);
+}
+const saved = localStorage.getItem('theme') ||
+  (window.matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light');
+applyTheme(saved);
+themeToggle.addEventListener('click', ()=>{
+  applyTheme(root.getAttribute('data-theme') === 'dark' ? 'light' : 'dark');
+});
+
+/* ============ MOBILE MENU ============ */
+const burger = document.getElementById('burger');
+const mobileMenu = document.getElementById('mobileMenu');
+burger.addEventListener('click', ()=> mobileMenu.classList.toggle('open'));
+mobileMenu.querySelectorAll('a').forEach(a=> a.addEventListener('click', ()=> mobileMenu.classList.remove('open')));
+
+/* ============ CONTACT FORM ============
+   No backend wired up by default. Easiest zero-cost option: Formspree / Web3Forms —
+   see README for the two-line swap. For now this opens a pre-filled mail client. */
+document.getElementById('contactForm').addEventListener('submit', function(e){
+  e.preventDefault();
+  const name = this.name.value, email = this.email.value, message = this.message.value;
+  const status = document.getElementById('formStatus');
+  const subject = encodeURIComponent(`Portfolio enquiry from ${name}`);
+  const body = encodeURIComponent(`${message}\n\n— ${name} (${email})`);
+  window.location.href = `mailto:sppavithra005@gmail.com?subject=${subject}&body=${body}`;
+  status.textContent = 'Opening your email client…';
+  setTimeout(()=> status.textContent = '', 4000);
+});
+</script>
+</body>
+</html>
